@@ -1,0 +1,11 @@
+{% set ar = language.code == 'ar' %}
+<div class="ly-block {{ component.mobile_only and not component.desktop_only ? 'ly-mobile' : '' }} {{ component.desktop_only and not component.mobile_only ? 'ly-desktop' : '' }} {{ component.arabic and not component.english ? 'ly-ar' : '' }} {{ component.english and not component.arabic ? 'ly-en' : '' }} {{ component.tint ? 'ly-tint' : '' }} {{ component.reveal and position > 0 ? 'ly-reveal' : '' }}" data-tab="{{ component.tab|e }}">
+<section component-id="{{ componentId }}" class="container s-block ly-section ly-section-spotlight">
+{% if component.title %}<h2>{{ component.title|e }}</h2>{% endif %}
+<div class="ly-pair">
+  <div>{% if component.movie starts with 'https://' %}<video controls playsinline preload="none" poster="{{ component.photo|e }}" src="{{ component.movie|e }}"></video>{% elseif component.photo %}<img loading="lazy" src="{{ component.photo|e }}" alt="{{ component.title|e }}">{% endif %}<p>{{ component.copy|e }}</p>{% if component.ends %}<time data-ends="{{ component.ends|e }}" dir="ltr" hidden></time>{% endif %}</div>
+  {% if component.products|length %}<salla-products-list source="selected" source-value="[{{ component.products[0].id }}]" limit="1"></salla-products-list>{% endif %}
+</div>
+</section>
+
+</div>

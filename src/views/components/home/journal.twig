@@ -1,0 +1,14 @@
+{% set ar = language.code == 'ar' %}
+<div class="ly-block {{ component.mobile_only and not component.desktop_only ? 'ly-mobile' : '' }} {{ component.desktop_only and not component.mobile_only ? 'ly-desktop' : '' }} {{ component.arabic and not component.english ? 'ly-ar' : '' }} {{ component.english and not component.arabic ? 'ly-en' : '' }} {{ component.tint ? 'ly-tint' : '' }} {{ component.reveal and position > 0 ? 'ly-reveal' : '' }}" data-tab="{{ component.tab|e }}">
+<section component-id="{{ componentId }}" class="container s-block ly-section ly-section-journal">
+{% if component.title %}<h2>{{ component.title|e }}</h2>{% endif %}
+<div class="ly-rail">
+{% for item in component.entries %}
+  <a href="{{ item.url|e }}"><img loading="lazy" src="{{ item.photo|e }}" alt="">
+    <h3>{{ item.title|e }}</h3><p>{{ item.copy|e }}</p>
+  </a>
+{% endfor %}
+</div>
+</section>
+
+</div>
