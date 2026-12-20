@@ -1,7 +1,7 @@
 {
     "name": "theme-adv",
     "version": "2.0.0",
-    "description": "Layen — Salla React theme",
+    "description": "Derlonia — Salla React theme",
     "type": "module",
     "scripts": {
         "dev": "vite dev",

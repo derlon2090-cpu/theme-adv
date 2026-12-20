@@ -1,4 +1,4 @@
-# لَيِن | Layen React
+# ديرلونيا | Derlonia React
 
 [دليل الاستيراد وإعداد عناصر الثيم](./LAYEN.md)
 
