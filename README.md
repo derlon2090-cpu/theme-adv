@@ -1,34 +1,102 @@
-# لَيِن | Layen
+# لَيِن | Layen React
 
-ثيم Twig لمتاجر العناية والجمال مبني على [رائد من سلة](https://github.com/SallaApp/theme-raed/tree/a0b260d79ba9bc3badb69515fcd4c9c7c0b772e9) بترخيص MIT. حقوق القالب الأساسي لسلة. يضم 17 عنصرًا مخصصًا مع 10 عناصر قياسية و63 إعدادًا عامًا، باستثناء عناوين مجموعات الإعدادات. استُخدم [دليل ملاك Twig](https://afterads.com/docs/angel/twig) مرجعًا وظيفيًا. تختلف الواجهة وبعض الخيارات عن ملاك.
+[دليل الاستيراد وإعداد عناصر الثيم](./LAYEN.md)
 
-## ترتيب مقترح للرئيسية
+## Upstream starter documentation
 
-1. اختر صورًا متحركة وفعّل اللمعة، وارفع نسخة للجوال وأخرى للكمبيوتر. أضف نص الزر ورابطه معًا. يدعم الفيديو رابط HTTPS مباشرًا وصورة غلاف. خيار الحركة العام يتحكم في اللمعة وحركة الفيديو وتكبير البطاقات، ويحترم تفضيل تقليل الحركة في الجهاز.
-2. أضف القصص بصور أو فيديو، ثم الروابط السريعة للانتقال إلى الأقسام.
-3. أضف صورًا مربعة. لفتح نافذة تفاصيل اكتب رمزًا فريدًا مثل routine في الصورة وفي عنصر النافذة. اترك النافذة بلا تبويب لكي تبقى متاحة.
-4. في مجموعات المنتجات تكون الأولوية للاختيار اليدوي ثم التصنيفات ثم المخفضة ثم الأكثر مبيعًا ثم الأحدث. يمكن تكرار المجموعة باسم تبويب مختلف. يتحكم كل تبويب بالعناصر المسماة فقط.
-5. اختر منتجًا واحدًا لعنصر منتج تحت الضوء. استخدم عنصر المنتجات المتحركة مع خلفية لتشكيلة إضافية. يعتمد السعر والشراء على مكونات سلة وبيانات المتجر.
-6. في تسوّق من الصورة، أدخل اسم كل منتج ورابطه وإحداثيات النقطة كنسب من اليسار والأعلى بأرقام إنجليزية بين 0 و100. في قبل وبعد استخدم صورتين بنفس الأبعاد والمحاذاة واسحب الفاصل.
-7. أضف فاصل العروض. اكتب نهاية العرض مثل `2027-12-31T23:59` بتوقيت الرياض. يختفي العدّاد عند الانتهاء ولا يغيّر سعر المنتج.
-8. أكمل الصفحة بالمزايا الرقمية والماركات وآراء العملاء والأسئلة الشائعة وشريط المقالات والفروع. تفتح خريطة Google عند طلبها فقط. أدخل عنوان الفرع بدقة ورابط الاتجاهات.
-9. استخدم رقم واتساب مع رمز الدولة دون مسافات. اختبر التباين مع ألوان الهوية في الوضعين الفاتح والداكن. عند تفعيل خياري الجهاز المتعاكسين أو اللغتين معًا يظهر العنصر للجميع.
+React storefront theme starter kit for [Salla](https://salla.sa) stores —
+built with TanStack Start and Vite, rendered server-side in workerd via
+`@salla.sa/twilight-theme-engine`.
 
-## التطوير والاختبار
+## Quick start
 
-استخدم Node.js 22.18 أو 24.11 فأحدث ضمن إصدارات package.json مع pnpm. ملفات الإنتاج داخل public.
+You need pnpm 10 and Node.js 22 (22.22.2 or later), 24 (24.15.0 or later) or 26+.
 
-```sh
-pnpm install --frozen-lockfile
-pnpm production
-pnpm test
+Scaffold a new theme with the Salla CLI:
+
+```bash
+npx @salla.sa/cli@beta theme create
 ```
 
-لتشغيل اختبارات القوالب ثبّت PHP 8.4 مع Twig 3 عبر Composer خارج المشروع، واضبط TWIG_AUTOLOAD على المسار المطلق إلى vendor/autoload.php وأضف php إلى PATH. تُحاكي الاختبارات بيانات المتجر ولا تستدعي خدمات سلة.
+Or work directly inside a copy of this package:
 
-## قبل تقديم طلب المراجعة
+```bash
+pnpm install
+pnpm dev
+```
 
-- أدخل بريد مطور حقيقي في author_email ورابط الدعم في support_url داخل twilight.json. تحقق من توفر الاسم التجاري ومن مطابقة المستودع لحساب الشريك.
-- اربط المستودع في حساب الشركاء ثم شغّل `salla theme preview` على متجر تجريبي. اختبر حفظ الحقول وإعادة ترتيب العناصر ومصادر المنتجات والبحث والفلاتر والخيارات والمفضلة والسلة والشراء واللغات والعملات وسياسة تحميل الخرائط والفيديو.
-- استبدل بيانات وصور العرض الافتراضية بمحتوى مرخّص للمتجر. جهّز صور معاينة مطابقة للواجهة الفعلية وقياسات الأداء على الهاتف. لا تتضمن الحزمة صلاحيات حساب أو مفاتيح أو متجرًا منشورًا.
-- راجع [شروط سلة](https://docs.salla.dev/421886m0) قبل الإرسال. اعتماد الثيم يصدر من سلة.
+Running `salla theme dev` writes a `.env` with `VITE_STORE_DOMAIN`
+(defaults to the demo store), which points the dev server at your store's data,
+and `VITE_TWILIGHT_URL`, the fallback twilight SDK build used only when the
+store's settings don't pin a release (`theme.twilight.version`).
+
+## Scripts
+
+| Script                | Description                         |
+| --------------------- | ----------------------------------- |
+| `pnpm dev`            | Start the Vite dev server (workerd) |
+| `pnpm build`          | Production build                    |
+| `pnpm preview`        | Preview the production build        |
+| `pnpm typecheck`      | TypeScript type checking            |
+| `pnpm test`           | Run the test suite (Vitest)         |
+| `pnpm check:manifest` | Validate `twilight.json`            |
+
+## Color schemes
+
+Merchants pick a color scheme in the store design studio. The store color comes first and is the
+merchant's own; the theme declares the rest in `twilight.json` under `identity.colors`
+(up to 15 colors and 5 schemes). Raed declares three:
+
+| Color id     | Merchant sees              | What it paints in Raed                                        |
+| ------------ | -------------------------- | ------------------------------------------------------------- |
+| `background` | لون خلفية المتجر (أساسي)   | The page background                                           |
+| `surface`    | لون خلفية المتجر (ثانوي)   | The header, product cards, menus and popups (`bg-white`, `bg-surface`) |
+| `text`       | لون النصوص                 | Headings and text                                             |
+
+Lines, muted text, the gray scale and the footer are mixed from `background` and `text`, so they
+follow the scheme. Dark mode (the `dark_mode` setting, `app/lib/colorScheme.ts` and
+`data-color-scheme` on `<html>`, not to be confused with color schemes) keeps the theme's own dark
+colors.
+
+How a scheme reaches the page: the store sends the active one as the `color_scheme` setting
+(`{ id: hex }`), `app/lib/storePalette.ts` turns it into `--palette-*` CSS variables,
+`StorePalette` writes them before the header, and `app/styles/01-settings/global.scss` reads them
+with the theme's own color as the fallback. Salla web components and form fields paint their own
+colors: `app/styles/05-utilities/store-palette.scss` maps the ones found onto the scheme, so add a
+rule there when another one shows its own color.
+
+**Add a color** (example: the sale price color, which `text-red-800` already draws with):
+
+1. Declare it in `twilight.json`:
+   ```json
+   { "id": "sale", "type": "string", "format": "color", "label": "لون أسعار التخفيض", "value": "#991b1b" }
+   ```
+2. Add `sale: '#991b1b'` to `PALETTE_DEFAULTS` and give it a block in `paletteVars`
+   (`app/lib/storePalette.ts`):
+   ```ts
+   const sale = colorOf(colors, 'sale');
+   if (!isDefault(sale, 'sale')) vars['--palette-sale'] = channels(sale);
+   ```
+3. Read it in `light-color-tokens` (`global.scss`), with today's value as the fallback:
+   ```scss
+   --theme-sale: var(--palette-sale, 153 27 27);
+   ```
+
+**Don'ts**
+
+- Don't rename or remove a color id once the theme is published: merchants' saved schemes use it.
+- Don't let the first scheme in `values` differ from the field defaults. A store that never picked
+  a scheme gets the first one, so it must look like the theme does today.
+- Don't put a dark `background` with a light `surface` (or the other way round) in a scheme. One
+  `text` color sits on both, so keep the two both light or both dark.
+- Don't hard-code light colors (`bg-[#f4f7f2]`, `#fff`) in styles a scheme should reach. Use
+  `bg-page`, `bg-surface`, `text-main`, `text-muted`, `border-line` or a token.
+- Don't declare a color with the id `primary` unless the scheme should replace the store color.
+- Order matters: each scheme's swatch in the store design studio shows the store color and your
+  first 3 colors.
+
+## Deployment
+
+Salla builds and publishes your theme on its own infrastructure — push to your
+theme repository and the platform takes it from there. No deploy configuration,
+credentials, or server runtime settings ship with this starter kit.
